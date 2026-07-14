@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProposalForge — Write Winning Upwork Proposals in 30 Seconds</title>
+<meta name="description" content="Free AI-powered Upwork proposal generator. Paste any job posting and get a professional, personalized proposal that wins clients. No signup, instant results.">
+<meta name="keywords" content="Upwork proposal generator, freelance proposal writer, AI proposal, win Upwork jobs, freelance tools">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #080c12;
+    --surface: #0f141e;
+    --surface2: #161c2a;
+    --border: #1e2840;
+    --border-active: #3a6090;
+    --text: #d4d8e0;
+    --text-dim: #6b7590;
+    --primary: #3b82f6;
+    --primary-glow: rgba(59,130,246,0.15);
+    --primary-light: #60a5fa;
+    --accent: #f59e0b;
+    --accent-glow: rgba(245,158,11,0.12);
+    --success: #10b981;
+    --success-bg: rgba(16,185,129,0.1);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% -10%, rgba(59,130,246,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 85% 80%, rgba(245,158,11,0.03) 0%, transparent 60%);
+  }
+
+  /* Header */
+  header {
+    padding: 1.2rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,12,18,0.94);
+    backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem; color: var(--text);
+    display: flex; align-items: center; gap: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .logo span { color: var(--primary); }
+  .logo-badge {
+    font-family: var(--font-body);
+    font-size: 0.65rem; font-weight: 700;
+    background: var(--accent); color: #000;
+    padding: 0.15rem 0.5rem; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { color: var(--text-dim); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  nav a:hover { color: var(--primary-light); }
+
+  /* Layout */
+  .app-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+    min-height: calc(100vh - 200px);
+  }
+
+  @media (max-width: 1000px) {
+    .app-layout { grid-template-columns: 1fr; }
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+  .card h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem; color: var(--text);
+    margin-bottom: 0.3rem; letter-spacing: -0.01em;
+  }
+  .card .subtitle {
+    font-size: 0.85rem; color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Form elements */
+  .form-group { margin-bottom: 1.15rem; }
+  .form-group label {
+    display: block; font-size: 0.78rem; font-weight: 600;
+    color: var(--text-dim); text-transform: uppercase;
+    letter-spacing: 0.07em; margin-bottom: 0.35rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.65rem 0.85rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); color: var(--text);
+    font-family: var(--font-body); font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--border-active);
+  }
+  .form-group textarea { min-height: 180px; font-size: 0.85rem; line-height: 1.5; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+
+  /* Button */
+  .btn {
+    width: 100%; padding: 0.85rem;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    border: none; border-radius: var(--radius-sm);
+    color: #fff; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; font-family: var(--font-body);
+    letter-spacing: 0.02em;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 30px var(--primary-glow); background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-outline {
+    background: transparent; border: 2px solid var(--border);
+    color: var(--text); margin-top: 0.5rem;
+  }
+  .btn-outline:hover {
+    background: var(--surface2);
+    box-shadow: none; transform: translateY(-1px);
+  }
+
+  /* Generated proposal area */
+  .proposal-output {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    min-height: 300px; max-height: 70vh;
+    overflow-y: auto;
+    font-size: 0.9rem; line-height: 1.7;
+    white-space: pre-wrap; font-family: var(--font-body);
+    color: var(--text);
+  }
+  .proposal-output:empty::after {
+    content: "Your generated proposal will appear here...";
+    color: var(--text-dim); font-style: italic;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex; gap: 1rem; margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+  }
+  .stat .stat-val { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 500; color: var(--primary-light); }
+  .stat .stat-lbl { color: var(--text-dim); margin-top: 0.1rem; }
+
+  /* Copy feedback */
+  .copy-toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: var(--success); color: #000;
+    padding: 0.75rem 1.5rem; border-radius: 100px;
+    font-weight: 600; font-size: 0.9rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 1000;
+  }
+  .copy-toast.show { opacity: 1; }
+
+  /* Tips section */
+  .tips-list { margin-top: 1rem; }
+  .tip-item {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    padding: 0.65rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.85rem; color: var(--text-dim);
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-num {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    background: var(--accent); color: #000;
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim); font-size: 0.8rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    header { padding: 1rem; }
+    .app-layout { padding: 1.5rem 1rem 3rem; }
+    .card { padding: 1.25rem; }
+    .row-2, .row-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>⚔️</span> ProposalForge <div class="logo-badge">Beta</div></div>
+  <nav>
+    <a href="#builder">Builder</a>
+    <a href="#tips">Pro Tips</a>
+  </nav>
+</header>
+
+<div class="app-layout" id="builder">
+  <!-- LEFT: Input -->
+  <div class="card">
+    <h2>Your Profile &amp; The Job</h2>
+    <p class="subtitle">Fill in your details once, then paste any job posting.</p>
+
+    <div class="row-3">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="name" value="Alex" placeholder="First name">
+      </div>
+      <div class="form-group">
+        <label>Your Title</label>
+        <input type="text" id="title" value="Full-Stack Developer" placeholder="e.g. Graphic Designer">
+      </div>
+      <div class="form-group">
+        <label>Years Experience</label>
+        <input type="text" id="experience" value="7+" placeholder="e.g. 5+">
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="form-group">
+        <label>Hourly Rate ($)</label>
+        <input type="number" id="rate" value="65" min="5" max="500">
+      </div>
+      <div class="form-group">
+        <label>Specialty</label>
+        <input type="text" id="specialty" value="React, Node.js, Python, API design" placeholder="e.g. Logo design, WordPress">
+      </div>
+      <div class="form-group">
+        <label>Notable Client (optional)</label>
+        <input type="text" id="notable" value="" placeholder="e.g. worked with Shopify">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Tone</label>
+      <select id="tone">
+        <option value="professional">Professional &amp; Confident</option>
+        <option value="friendly">Friendly &amp; Approachable</option>
+        <option value="direct">Direct &amp; No-Nonsense</option>
+        <option value="consultative">Consultative &amp; Expert</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Paste Job Description</label>
+      <textarea id="job-description" placeholder="Copy and paste the full job posting from Upwork, Fiverr, or any freelance platform here...&#10;&#10;The more detail you paste, the better the proposal will be."></textarea>
+    </div>
+
+    <button class="btn" id="generate-btn" onclick="generate()">
+      <span>✨</span> Generate Proposal
+    </button>
+    <button class="btn btn-outline" onclick="document.getElementById('job-description').value=''; document.getElementById('output').innerHTML='';">Clear &amp; Start Over</button>
+  </div>
+
+  <!-- RIGHT: Output -->
+  <div class="card">
+    <h2>Your Proposal</h2>
+    <p class="subtitle">Copy, personalize if needed, and send.</p>
+
+    <div class="stats-bar" id="stats" style="display:none">
+      <div class="stat"><div class="stat-val" id="word-count">0</div><div class="stat-lbl">Words</div></div>
+      <div class="stat"><div class="stat-val" id="read-time">0s</div><div class="stat-lbl">Read time</div></div>
+      <div class="stat"><div class="stat-val" id="personalized">0</div><div class="stat-lbl">Job refs</div></div>
+    </div>
+
+    <div class="proposal-output" id="output"></div>
+
+    <button class="btn" style="margin-top:1rem" onclick="copyProposal()" id="copy-btn" disabled>
+      <span>📋</span> Copy to Clipboard
+    </button>
+  </div>
+</div>
+
+<!-- Tips section -->
+<div id="tips" style="max-width:1400px;margin:0 auto;padding:0 2rem 3rem;">
+  <div class="card">
+    <h2>⚡ Pro Tips to Win Upwork Jobs Fast</h2>
+    <p class="subtitle">The proposal gets you read. These tips get you hired.</p>
+    <div class="tips-list">
+      <div class="tip-item"><div class="tip-num">1</div><div>Be first. Top 3 proposals get 80% of responses. Set up job alerts and apply within 15 minutes of posting.</div></div>
+      <div class="tip-item"><div class="tip-num">2</div><div>Start with small, fixed-price gigs ($50-200) to build reviews. A 5-star profile gets you past the gatekeepers.</div></div>
+      <div class="tip-item"><div class="tip-num">3</div><div>Ask ONE specific question about their project in the proposal. It proves you actually read the posting.</div></div>
+      <div class="tip-item"><div class="tip-num">4</div><div>Include a 1-2 line "how I'd approach this" section. Clients hire people who show they have a plan, not just skills.</div></div>
+      <div class="tip-item"><div class="tip-num">5</div><div>Send 10-15 proposals per day when starting. Volume matters early. Use ProposalForge to make each one fast.</div></div>
+      <div class="tip-item"><div class="tip-num">6</div><div>After getting your first 3 reviews, raise your rate by 20%. Repeat clients at higher rates compound fast.</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>ProposalForge &copy; 2026 — Write winning proposals. Land better clients. Earn more.</p>
+</footer>
+
+<div class="copy-toast" id="toast">✅ Copied! Now paste it into your Upwork proposal.</div>
+
+<script>
+// Template bank
+const templates = {
+  professional: {
+    greeting: (name, jobTitle) => `Hi — I read your job posting for "${jobTitle}" carefully and I'm confident I can deliver exactly what you need.\n\n`,
+    intro: (name, title, exp, specialty) => `I'm ${name}, a ${title} with ${exp} years of hands-on experience. My core stack includes ${specialty}, and I've successfully delivered similar projects to clients across multiple industries.\n\n`,
+    approach: () => `Here's my approach to this project:\n\n`,
+    closing: (rate) => `I'm available to start immediately and can commit the time needed to get this right. My rate is $${rate}/hr, and I'm happy to do a fixed-price estimate if you share more details about scope and timeline.\n\nLet's hop on a quick call or message to discuss your project in more detail. I'll be responsive and straightforward throughout.\n\nBest,\n${document.getElementById('name').value || 'Alex'}`,
+  },
+  friendly: {
+    greeting: (name, jobTitle) => `Hey! I just came across your "${jobTitle}" project and it sounds like something I'd genuinely enjoy working on.\n\n`,
+    intro: (name, title, exp, specialty) => `I'm ${name} — ${title} with ${exp} years in the trenches. I work primarily with ${specialty} and have built a lot of things similar to what you're looking for.\n\n`,
+    approach: () => `Here's how I'd tackle this:\n\n`,
+    closing: (rate) => `I charge $${rate}/hr and I work fast. If you're open to it, I can put together a quick Loom video walking through my initial thoughts on your project — no charge, just to show I know my stuff.\n\nWould love to chat more about your vision. Drop me a message!\n\nCheers,\n${document.getElementById('name').value || 'Alex'}`,
+  },
+  direct: {
+    greeting: (name, jobTitle) => `I've reviewed your "${jobTitle}" posting and I can do this. Here's why:\n\n`,
+    intro: (name, title, exp, specialty) => `${name} — ${title}, ${exp} years. Stack: ${specialty}. ${document.getElementById('notable').value ? `Previously built solutions for ${document.getElementById('notable').value}. ` : ''}\n\n`,
+    approach: () => `My plan:\n\n`,
+    closing: (rate) => `Rate: $${rate}/hr. Available now. Can start today.\n\nLet me know if you want to move forward.\n\n- ${document.getElementById('name').value || 'Alex'}`,
+  },
+  consultative: {
+    greeting: (name, jobTitle) => `Thank you for posting this opportunity. I took time to analyze your "${jobTitle}" requirements, and I see several ways I can add value beyond basic execution.\n\n`,
+    intro: (name, title, exp, specialty) => `My background: ${title} with ${exp} years delivering production systems across ${specialty}. ${document.getElementById('notable').value ? `I've delivered similar solutions for ${document.getElementById('notable').value}. ` : ''}\n\n`,
+    approach: () => `My recommended approach, based on what you described:\n\n`,
+    closing: (rate) => `My standard rate is $${rate}/hr. More importantly, I focus on delivering outcomes, not just hours — I can scope this as a fixed-price engagement if you prefer predictability.\n\nI'd suggest a 15-minute call to align on priorities and timeline. When would work for you this week?\n\nBest regards,\n${document.getElementById('name').value || 'Alex'}`,
+  },
+};
+
+function analyzeJob(text) {
+  const lower = text.toLowerCase();
+  const keywords = [];
+
+  // Tech
+  if (/react|next\.?js|frontend|front.end|ui|ux|component/.test(lower)) keywords.push('React/frontend');
+  if (/node\.?js|express|backend|api|rest|graphql/.test(lower)) keywords.push('Node.js/backend');
+  if (/python|django|flask|fastapi|machine.learning|data science/.test(lower)) keywords.push('Python/data');
+  if (/wordpress|woocommerce|elementor|divi/.test(lower)) keywords.push('WordPress');
+  if (/shopify|liquid|ecommerce|e.commerce/.test(lower)) keywords.push('Shopify/e-commerce');
+  if (/mobile|react native|flutter|ios|android|app store/.test(lower)) keywords.push('Mobile app');
+  if (/ai|artificial intelligence|chatgpt|openai|llm|langchain/.test(lower)) keywords.push('AI/LLM');
+  if (/blockchain|web3|solidity|crypto|nft|smart contract/.test(lower)) keywords.push('Blockchain/Web3');
+
+  // Design
+  if (/figma|sketch|ui design|user interface|prototype|wireframe/.test(lower)) keywords.push('UI/UX design');
+  if (/logo|branding|brand identity|visual identity/.test(lower)) keywords.push('Branding');
+  if (/illustration|illustrator|drawing|character design/.test(lower)) keywords.push('Illustration');
+
+  // Marketing
+  if (/seo|search engine|ranking|backlink/.test(lower)) keywords.push('SEO');
+  if (/social media|instagram|tiktok|facebook ads|google ads/.test(lower)) keywords.push('Social media/Ads');
+  if (/content writing|blog|copywriting|article/.test(lower)) keywords.push('Content writing');
+  if (/email marketing|mailchimp|newsletter|klaviyo/.test(lower)) keywords.push('Email marketing');
+
+  // General
+  if (/bug|fix|debug|error|issue|problem/.test(lower)) keywords.push('Bug fixing');
+  if (/speed|performance|optimize|fast|slow/.test(lower)) keywords.push('Optimization');
+  if (/migrate|migration|upgrade|update version/.test(lower)) keywords.push('Migration');
+  if (/api integration|third.party|payment gateway|stripe|paypal/.test(lower)) keywords.push('API integration');
+  if (/database|sql|postgres|mongodb|mysql/.test(lower)) keywords.push('Database');
+  if (/automation|automate|script|bot|cron/.test(lower)) keywords.push('Automation');
+
+  // Urgency
+  const urgent = /urgent|asap|immediate|today|emergency|deadline|quick/i.test(lower);
+
+  // Budget indicators
+  let budgetTier = 'standard';
+  if (/budget.{0,20}\$?\d[,\d]*k|enterprise|large.scale|complex/i.test(lower)) budgetTier = 'premium';
+  if (/small|simple|easy|quick|basic|minor/i.test(lower)) budgetTier = 'budget';
+
+  return { keywords, urgent, budgetTier };
+}
+
+function extractJobTitle(text) {
+  // Try to find the job title from the first few lines
+  const lines = text.split('\n').filter(l => l.trim());
+  for (const line of lines.slice(0, 5)) {
+    const cleaned = line.replace(/^[#\-\*\d\.\s]+/, '').trim();
+    if (cleaned.length > 5 && cleaned.length < 120 && !cleaned.startsWith('http')) {
+      return cleaned;
+    }
+  }
+  return 'this project';
+}
+
+function generate() {
+  const jobText = document.getElementById('job-description').value.trim();
+  if (!jobText) {
+    document.getElementById('output').innerHTML = '<span style="color:#ef4444">Please paste a job description first.</span>';
+    return;
+  }
+
+  const name = document.getElementById('name').value.trim() || 'Your Name';
+  const title = document.getElementById('title').value.trim() || 'Freelancer';
+  const exp = document.getElementById('experience').value.trim() || '5+';
+  const rate = parseInt(document.getElementById('rate').value) || 50;
+  const specialty = document.getElementById('specialty').value.trim() || 'web development';
+  const notable = document.getElementById('notable').value.trim();
+  const tone = document.getElementById('tone').value;
+
+  const t = templates[tone];
+  const analysis = analyzeJob(jobText);
+  const jobTitle = extractJobTitle(jobText);
+
+  // Build proposal sections
+  let proposal = '';
+
+  // 1. Greeting + hook
+  proposal += t.greeting(name, jobTitle);
+
+  // 2. Intro with relevance
+  proposal += t.intro(name, title, exp, specialty);
+
+  // 3. "I understand your project" — specific references to the job
+  if (analysis.keywords.length > 0) {
+    proposal += `I noticed your project involves ${analysis.keywords.slice(0, 3).join(', ')}`;
+    if (analysis.keywords.length > 3) proposal += `, and more`;
+    proposal += `. This is directly in my wheelhouse — I've shipped production work in all of these areas.\n\n`;
+  }
+
+  // 4. Approach
+  proposal += t.approach();
+
+  // Generate 3-4 approach bullets based on job analysis
+  const bullets = [];
+  if (analysis.keywords.includes('React/frontend') || analysis.keywords.includes('UI/UX design'))
+    bullets.push('Build a clean, responsive interface that matches your vision — pixel-perfect, mobile-first');
+  if (analysis.keywords.includes('Node.js/backend') || analysis.keywords.includes('API integration'))
+    bullets.push('Design and implement the backend logic / API layer with proper error handling and documentation');
+  if (analysis.keywords.includes('Bug fixing'))
+    bullets.push('Diagnose the root cause and apply a clean fix — not a band-aid, but a real solution that won't break again');
+  if (analysis.keywords.includes('Optimization'))
+    bullets.push('Profile the current bottlenecks, identify the low-hanging fruit, and deliver measurable speed improvements');
+  if (analysis.keywords.includes('SEO'))
+    bullets.push('Audit the current setup, implement on-page optimizations, and set up tracking to measure ranking impact');
+  if (analysis.keywords.includes('Database'))
+    bullets.push('Review schema design, optimize queries, and ensure data integrity with proper indexing and backups');
+  if (analysis.keywords.includes('Automation'))
+    bullets.push('Map out the manual workflow, identify automation points, and build scalable scripts that save hours per week');
+
+  // Generic bullets if not enough specific ones
+  if (bullets.length < 3) {
+    bullets.push('Review the requirements in detail and confirm scope before writing a single line of code');
+    bullets.push('Deliver incremental progress with clear milestones so you see results early and often');
+    bullets.push('Provide thorough documentation and a clean handoff so you're never stuck or dependent');
+  }
+
+  for (let i = 0; i < Math.min(4, bullets.length); i++) {
+    proposal += `${i+1}. ${bullets[i]}\n`;
+  }
+  proposal += '\n';
+
+  // 5. Urgency handling
+  if (analysis.urgent) {
+    proposal += `I see this is time-sensitive. I can prioritize your project and start delivering within 24 hours. My schedule is clear this week.\n\n`;
+  }
+
+  // 6. Closing
+  proposal += t.closing(rate);
+
+  // Output
+  document.getElementById('output').textContent = proposal;
+  document.getElementById('copy-btn').disabled = false;
+  document.getElementById('stats').style.display = 'flex';
+
+  const words = proposal.split(/\s+/).length;
+  document.getElementById('word-count').textContent = words;
+  document.getElementById('read-time').textContent = Math.ceil(words / 200) + 's';
+  document.getElementById('personalized').textContent = analysis.keywords.length;
+
+  // Store for copy
+  window._proposal = proposal;
+}
+
+function copyProposal() {
+  if (!window._proposal) return;
+  navigator.clipboard.writeText(window._proposal).then(() => {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  });
+}
+
+// Preload sample
+document.getElementById('job-description').value = `React Developer Needed for Dashboard Project
+
+We're building a real-time analytics dashboard for our SaaS product. You'll be responsible for:
+
+- Building responsive React components from Figma designs
+- Integrating with our REST API (Node.js/Express)
+- Implementing real-time data updates via WebSockets
+- Writing clean, well-tested TypeScript code
+- Working with our existing team of 3 developers
+
+Budget: $3,000-5,000
+Timeline: 4-6 weeks
+Looking to start within the next 1-2 weeks.`;
+</script>
+
+</body>
+</html>
